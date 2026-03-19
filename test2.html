@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>Қазақ хандығының құрылуы тест</title>
+  <style>
+    body { font-family: Arial; background: linear-gradient(135deg,#11998e,#38ef7d); padding: 20px; color:#333; }
+    .quiz { background: white; padding: 25px; border-radius: 15px; max-width: 650px; margin: auto; box-shadow:0 10px 25px rgba(0,0,0,0.2);} 
+    h2 { text-align:center; }
+    button { padding: 12px 25px; margin-top: 20px; border:none; border-radius:10px; background:#11998e; color:white; font-size:16px; cursor:pointer; }
+    button:hover { background:#0f7f73; }
+    .correct { color: green; }
+    .wrong { color: red; }
+    #timer { font-weight:bold; text-align:center; margin-bottom:10px; }
+  </style>
+</head>
+<body>
+<div class="quiz">
+  <h2>Қазақ хандығының құрылуы</h2>
+  <div id="timer">Уақыт: 60</div>
+
+  <form id="quizForm"></form>
+
+  <button onclick="checkAnswers()">Нәтиже</button>
+  <p id="result"></p>
+</div>
+
+<script>
+const questions = [
+  {q:"Қазақ хандығы қай жылы құрылды?", a:["1465-1466","1500","1400"], correct:0},
+  {q:"Қазақ хандығының негізін қалаған кімдер?", a:["Керей мен Жәнібек","Абылай хан","Қасым хан"], correct:0},
+  {q:"Қазақ хандығы қай жерде құрылды?", a:["Жетісу","Сібір","Қырым"], correct:0},
+  {q:"Керей мен Жәнібек қай мемлекеттен бөлінді?", a:["Әбілқайыр хандығынан","Алтын Ордадан","Моғолстаннан"], correct:0},
+  {q:"Оларға қай хан қолдау көрсетті?", a:["Есен-Бұға","Темір","Бабыр"], correct:0},
+  {q:"Қазақ хандығының алғашқы ханы кім?", a:["Керей хан","Жәнібек хан","Қасым хан"], correct:0},
+  {q:"Қазақ хандығының құрылуына не себеп болды?", a:["Ішкі қақтығыстар","Тек соғыс","Тек табиғат"], correct:0},
+  {q:"Қазақ хандығы қай аймақта күшейді?", a:["Дешті Қыпшақ","Үндістан","Еуропа"], correct:0},
+  {q:"Қасым хан тұсында не болды?", a:["Хандық күшейді","Құлады","Жойылды"], correct:0},
+  {q:"Қазақ хандығының негізгі халқы кімдер болды?", a:["Қазақтар","Парсылар","Қытайлар"], correct:0}
+];
+
+const form = document.getElementById('quizForm');
+
+questions.forEach((item, index)=>{
+  let html = `<p>${index+1}. ${item.q}</p>`;
+  item.a.forEach((opt,i)=>{
+    html += `<input type="radio" name="q${index}" value="${i}"> ${opt}<br>`;
+  });
+  html += `<div id="feedback${index}"></div>`;
+  form.innerHTML += html;
+});
+
+let time = 60;
+let timer = setInterval(()=>{
+  time--;
+  document.getElementById('timer').innerText = "Уақыт: " + time;
+  if(time<=0){ clearInterval(timer); checkAnswers(); }
+},1000);
+
+function checkAnswers(){
+  clearInterval(timer);
+  let score = 0;
+
+  questions.forEach((item,index)=>{
+    let selected = document.querySelector(`input[name=q${index}]:checked`);
+    let feedback = document.getElementById(`feedback${index}`);
+
+    if(selected){
+      if(parseInt(selected.value) === item.correct){
+        score++;
+        feedback.innerHTML = "✅ Дұрыс";
+        feedback.className = "correct";
+      } else {
+        feedback.innerHTML = "❌ Қате";
+        feedback.className = "wrong";
+      }
+    } else {
+      feedback.innerHTML = "⚠️ Таңдалмады";
+      feedback.className = "wrong";
+    }
+  });
+
+  document.getElementById('result').innerText = "Сенің нәтижең: " + score + "/10";
+}
+</script>
+
+</body>
+</html>
